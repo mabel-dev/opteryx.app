@@ -34,6 +34,16 @@ on:
         type: string
         required: false
         default: ''
+      save-as:
+        description: >
+          The Opteryx client the scan is saved as: the workspace's CI account.
+          Defaults to the FIDES_SAVE_AS variable if one is set, else
+          optyk_opteryx_ci. The mabel-dev org is bound to it as a whole, so
+          naming it means only its bindings are considered. Change it with
+          save-to when saving to another workspace.
+        type: string
+        required: false
+        default: ''
     secrets:
       FIDES_ISSUE_TOKEN:
         description: >
@@ -75,6 +85,7 @@ jobs:
           verbose: ${{ inputs.verbose }}
           json-report: fides-report.json
           save-to: ${{ inputs.save-to || vars.FIDES_SAVE_TO || 'optyk_opteryx.findings.secrets_detections' }}
+          save-as: ${{ inputs.save-as || vars.FIDES_SAVE_AS || 'optyk_opteryx_ci' }}
 
       # Issues are for findings that reached the default branch, on the two
       # triggers nobody is watching: a push that merged one in, and the daily
