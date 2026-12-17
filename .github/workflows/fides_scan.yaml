@@ -27,10 +27,10 @@ on:
         description: >
           Opteryx dataset to save each scan to, as
           WORKSPACE.COLLECTION.DATASET. Defaults to the FIDES_SAVE_TO
-          variable if one is set, else optyk_opteryx.estate.secrets_detections:
-          the fleet's Optyk workspace, beside the estate Optyk matches the
-          findings' identifiers against. A failed save is a warning and never
-          changes the scan's verdict.
+          variable if one is set, else optyk_opteryx.findings.secrets_detections:
+          the table the Optyk template makes for it in the fleet's Optyk
+          workspace, where its identifiers are matched against the inventory.
+          A failed save is a warning and never changes the scan's verdict.
         type: string
         required: false
         default: ''
@@ -74,7 +74,7 @@ jobs:
         with:
           verbose: ${{ inputs.verbose }}
           json-report: fides-report.json
-          save-to: ${{ inputs.save-to || vars.FIDES_SAVE_TO || 'optyk_opteryx.estate.secrets_detections' }}
+          save-to: ${{ inputs.save-to || vars.FIDES_SAVE_TO || 'optyk_opteryx.findings.secrets_detections' }}
 
       # Issues are for findings that reached the default branch, on the two
       # triggers nobody is watching: a push that merged one in, and the daily
