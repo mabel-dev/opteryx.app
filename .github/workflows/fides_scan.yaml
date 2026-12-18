@@ -9,7 +9,7 @@
 # control.opteryx.app) without per-repository Actions access settings.
 #
 
-name: Fides Secret Scan
+name: Optyk Fides Secret Scan
 
 on:
   workflow_call:
@@ -58,7 +58,7 @@ permissions:
 
 jobs:
   fides:
-    name: Fides Secrets Scanner
+    name: Optyk Fides
     runs-on: ubuntu-latest
     # id-token: save-to signs in to Opteryx with the job's GitHub OIDC
     # token. Every caller grants it on its fides job; a called workflow can
@@ -67,7 +67,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      # The reconciler belongs to the fleet's alerting rather than to Fides,
+      # The reconciler belongs to the fleet's alerting rather than to Optyk Fides,
       # so it is checked out from here instead of shipped with the action.
       - name: Check out the issue reconciler
         uses: actions/checkout@v7
@@ -78,7 +78,7 @@ jobs:
           sparse-checkout-cone-mode: false
           path: fides-issue-sync
 
-      - name: fides-scanner
+      - name: Optyk Fides
         id: scan
         uses: mabel-dev/optyk-fides@main
         with:

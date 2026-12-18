@@ -1,5 +1,5 @@
 """
-Turn a Fides JSON report into open issues on a single tracking repository.
+Turn an Optyk Fides JSON report into open issues on a single tracking repository.
 
 Fides has no GitHub API surface of its own - it emits workflow annotations and
 exits non-zero (`run.py:emit_github_annotation`). Annotations die with the run,
@@ -49,7 +49,7 @@ ACTIONABLE_SEVERITY = "error"
 
 LABEL = "secret-scan"
 LABEL_COLOR = "b60205"
-LABEL_DESCRIPTION = "Opened by the Fides secret scanner"
+LABEL_DESCRIPTION = "Opened by the Optyk Fides secret scanner"
 
 # Every title this script owns starts here, so the reconcile step can tell its
 # own issues from anything else carrying the label.
@@ -128,7 +128,7 @@ def body_for(
     lines = "\n".join(
         f"- `{first['file']}:{line}:{column}`" for line, column in locations
     )
-    return f"""The Fides secret scanner matched a rule on `{source_repo}` main.
+    return f"""The Optyk Fides secret scanner matched a rule on `{source_repo}` main.
 
 | | |
 |---|---|
