@@ -29,7 +29,7 @@ on:
           WORKSPACE.COLLECTION.DATASET. Defaults to the FIDES_SAVE_TO
           variable if one is set, else optyk_opteryx.findings.secrets_detections:
           the table the Optyk template makes for it in the fleet's Optyk
-          workspace, where its identifiers are matched against the inventory.
+          workspace.
           A failed save is a warning and never changes the scan's verdict.
         type: string
         required: false
